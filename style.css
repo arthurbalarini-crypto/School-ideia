@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplayer 2 Quadrados - Login & Save</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com"></script>
+</head>
+<body>
+
+    <!-- TELA DE LOGIN E REGISTRO -->
+    <div id="tela-auth" class="caixa">
+        <h2>Acesso ao Jogo</h2>
+        <input type="text" id="usuario" placeholder="Nome de usuário">
+        <input type="password" id="senha" placeholder="Senha">
+        <div class="botoes-auth">
+            <button onclick="fazerLogin()">Entrar</button>
+            <button class="btn-secundario" onclick="registrar()">Criar Conta</button>
+        </div>
+        <p id="msg-auth" class="erro"></p>
+    </div>
+
+    <!-- TELA DO JOGO (Escondida até fazer login) -->
+    <div id="tela-jogo" style="display: none;">
+        <div class="painel">
+            <div class="topo-usuario">
+                <span>Jogador: <strong id="nome-exibido"></strong></span>
+                <button class="btn-sair" onclick="sair()">Sair</button>
+            </div>
+            <hr>
+            <div><strong>Seu ID da Sala:</strong> <span id="meu-id" class="destaque">Gerando...</span></div>
+            <div class="linha-conexao">
+                <input type="text" id="id-amigo" placeholder="Cole o ID do amigo aqui">
+                <button onclick="conectarAmigo()">Entrar na Sala</button>
+            </div>
+            <div id="status">Aguardando conexão... Use as SETAS para mover. (Posição salva automaticamente)</div>
+        </div>
+        <br>
+        <canvas id="jogoCanvas" width="480" height="270"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
